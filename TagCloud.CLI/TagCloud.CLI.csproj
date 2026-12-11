@@ -8,10 +8,17 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <PackageReference Include="Autofac" Version="9.3.5" />
       <PackageReference Include="StyleCop.Analyzers" Version="1.3.180">
         <PrivateAssets>all</PrivateAssets>
         <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\TagCloud.Algorithm\TagCloud.Algorithm.csproj" />
+      <ProjectReference Include="..\TagCloud.Rendering\TagCloud.Rendering.csproj" />
+      <ProjectReference Include="..\TagCloud.Text\TagCloud.Text.csproj" />
     </ItemGroup>
 
 </Project>
