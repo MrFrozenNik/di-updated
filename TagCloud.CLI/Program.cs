@@ -1,4 +1,5 @@
 ﻿// See https://aka.ms/new-console-template for more information
+
 using Autofac;
 using TagCloud.Algorithm;
 using TagCloud.App.Interfaces;
@@ -17,7 +18,6 @@ if (string.IsNullOrEmpty(text))
     return 0;
 }
 
-
 Console.Write("Введите путь, куда хотите сохранить облако тегов: ");
 var path = Console.ReadLine();
 
@@ -26,8 +26,6 @@ if (string.IsNullOrEmpty(path))
     Console.WriteLine("Вы не ввели текст!");
     return 0;
 }
-
-
 
 var builder = new ContainerBuilder();
 builder.RegisterType<HunspellParser>().AsImplementedInterfaces();
@@ -41,7 +39,23 @@ var settings = new LayouterSettings()
     TurnSpacingDivisor = 8.0,
 };
 
+var font = "sans-serif";
+var color = "#000000";
 
+using var container = builder.Build();
+var parser = container.Resolve<ITagWordParser>();
+var layouter = container.Resolve<ICloudLayouter>(TypedParameter.From(settings));
+var visualizer = container.Resolve<ICloudVisualizer>();
 
+var words = parser.Parse(text, font).Select(word =>
+{
+    var bounds = layouter.PutNextRectangle(word.PixelSize);
+    return new PlacedWord(word.Value, bounds, word.FontSize);
+}).ToArray();
+
+var png = visualizer.DrawColoredRectangles(words, color, font);
+
+File.WriteAllBytes(path, png);
+Console.WriteLine($"Облако сохранено в  {Path.GetFullPath(path)}");
 
 return 0;
