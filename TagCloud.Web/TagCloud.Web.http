@@ -1,0 +1,6 @@
+@TagCloud.Web_HostAddress = http://localhost:5192
+
+GET {{TagCloud.Web_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

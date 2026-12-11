@@ -2,6 +2,18 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "di", "FractalPainter/di.csproj", "{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloud.Algorithm", "TagCloud.Algorithm\TagCloud.Algorithm.csproj", "{9EBA3CB5-37B4-4519-8697-57A37E93046C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloud.Rendering", "TagCloud.Rendering\TagCloud.Rendering.csproj", "{02E164DB-8A14-4418-9711-EDE978C5CE18}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloud.App", "TagCloud.App\TagCloud.App.csproj", "{5F549497-1A25-4EA6-A01F-7245E5850682}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloud.CLI", "TagCloud.CLI\TagCloud.CLI.csproj", "{E337B147-7359-47A7-BB8E-EB2AE4189963}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloud.Web", "TagCloud.Web\TagCloud.Web.csproj", "{618097D6-E72B-4645-BB6B-7650518F1CBE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloud.Text", "TagCloud.Text\TagCloud.Text.csproj", "{7849B92B-F607-4BF8-93E0-A6F9D4630380}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +24,29 @@ Global
 		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4B70F6B3-5C20-40D2-BFC9-D95C18D65DD6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9EBA3CB5-37B4-4519-8697-57A37E93046C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9EBA3CB5-37B4-4519-8697-57A37E93046C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9EBA3CB5-37B4-4519-8697-57A37E93046C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9EBA3CB5-37B4-4519-8697-57A37E93046C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{02E164DB-8A14-4418-9711-EDE978C5CE18}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02E164DB-8A14-4418-9711-EDE978C5CE18}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02E164DB-8A14-4418-9711-EDE978C5CE18}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02E164DB-8A14-4418-9711-EDE978C5CE18}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5F549497-1A25-4EA6-A01F-7245E5850682}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5F549497-1A25-4EA6-A01F-7245E5850682}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5F549497-1A25-4EA6-A01F-7245E5850682}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5F549497-1A25-4EA6-A01F-7245E5850682}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E337B147-7359-47A7-BB8E-EB2AE4189963}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E337B147-7359-47A7-BB8E-EB2AE4189963}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E337B147-7359-47A7-BB8E-EB2AE4189963}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E337B147-7359-47A7-BB8E-EB2AE4189963}.Release|Any CPU.Build.0 = Release|Any CPU
+		{618097D6-E72B-4645-BB6B-7650518F1CBE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{618097D6-E72B-4645-BB6B-7650518F1CBE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{618097D6-E72B-4645-BB6B-7650518F1CBE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{618097D6-E72B-4645-BB6B-7650518F1CBE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7849B92B-F607-4BF8-93E0-A6F9D4630380}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7849B92B-F607-4BF8-93E0-A6F9D4630380}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7849B92B-F607-4BF8-93E0-A6F9D4630380}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7849B92B-F607-4BF8-93E0-A6F9D4630380}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
