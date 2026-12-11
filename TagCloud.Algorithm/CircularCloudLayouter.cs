@@ -1,6 +1,7 @@
 namespace TagCloud.Algorithm;
 
 using System.Drawing;
+using TagCloud.Algorithm.Interfaces;
 using TagCloud.App.Interfaces;
 
 public class CircularCloudLayouter(IRectangleGrid grid, IRectanglePositionFinder finder) : ICloudLayouter

@@ -1,4 +1,4 @@
-namespace TagCloud.App;
+namespace TagCloud.App.Model;
 
 using System.Drawing;
 

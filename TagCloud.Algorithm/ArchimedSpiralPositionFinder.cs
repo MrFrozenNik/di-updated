@@ -1,8 +1,8 @@
 namespace TagCloud.Algorithm;
 
 using System.Drawing;
-using TagCloud.App;
-using TagCloud.App.Interfaces;
+using TagCloud.Algorithm.Interfaces;
+using TagCloud.App.Model;
 
 internal class ArchimedSpiralPositionFinder(LayouterSettings settings) : IRectanglePositionFinder
 {

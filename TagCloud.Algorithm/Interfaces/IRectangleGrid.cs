@@ -1,4 +1,4 @@
-namespace TagCloud.App.Interfaces;
+namespace TagCloud.Algorithm.Interfaces;
 
 using System.Drawing;
 

@@ -15,4 +15,8 @@
       </PackageReference>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\TagCloud.App\TagCloud.App.csproj" />
+    </ItemGroup>
+
 </Project>

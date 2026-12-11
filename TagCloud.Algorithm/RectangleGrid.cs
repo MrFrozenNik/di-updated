@@ -1,8 +1,8 @@
 namespace TagCloud.Algorithm;
 
 using System.Drawing;
-using TagCloud.App;
-using TagCloud.App.Interfaces;
+using TagCloud.Algorithm.Interfaces;
+using TagCloud.App.Model;
 
 internal class RectangleGrid(LayouterSettings settings) : IRectangleGrid
 {
@@ -40,5 +40,6 @@ internal class RectangleGrid(LayouterSettings settings) : IRectangleGrid
         }
     }
 
-    private int GetSellIndex(int position) => position >= 0 ? (position / settings.CellSize) + 1 : (position / settings.CellSize) - 1;
+    private int GetSellIndex(int position) =>
+        position >= 0 ? (position / settings.CellSize) + 1 : (position / settings.CellSize) - 1;
 }
