@@ -4,6 +4,7 @@ using System.Drawing;
 
 public class LayouterSettings
 {
-    public Point Center { get; set; }
     public int CellSize { get; set; }
+    public double SearchStepPixels { get; set; }
+    public double TurnSpacingDivisor { get; set; }
 }

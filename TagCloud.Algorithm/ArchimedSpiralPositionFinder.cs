@@ -6,11 +6,12 @@ using TagCloud.App.Model;
 
 internal class ArchimedSpiralPositionFinder(LayouterSettings settings) : IRectanglePositionFinder
 {
-    private const double SearchStepPixels = 2.0;
     private const double MaxAngleStepRadians = Math.PI / 18;
-    private readonly Dictionary<Size, double> _lastAngleBySize = new();
+    private static readonly PointF SpiralCenter = new(0, 0);
 
-    private PointF SpiralCenter { get; } = settings.Center;
+    private readonly double _searchStepPixels = settings.SearchStepPixels;
+    private readonly double _turnSpacingDivisor = settings.TurnSpacingDivisor;
+    private readonly Dictionary<Size, double> _lastAngleBySize = new();
 
     public Point GetNextRectanglePosition(Size rectangleSize, IRectangleGrid grid)
     {
@@ -39,25 +40,25 @@ internal class ArchimedSpiralPositionFinder(LayouterSettings settings) : IRectan
         throw new InvalidOperationException("The spiral is infinite!");
     }
 
-    private static double GetSpiralStretchingSpeed(Size rectangleSize)
-    {
-        var turnSpacing = Math.Min(rectangleSize.Width, rectangleSize.Height) / 8.0;
-        var radialGrowthPerRadian = turnSpacing / (2 * Math.PI);
-        return radialGrowthPerRadian;
-    }
-
-    private static double GetAngleStep(double radial, double radialGrowthPerRadian)
-    {
-        var angleSpeed = Math.Sqrt((radialGrowthPerRadian * radialGrowthPerRadian) + (radial * radial));
-        return Math.Min(SearchStepPixels / angleSpeed, MaxAngleStepRadians);
-    }
-
     private static Point GetRectangleLeftTop(PointF spiralPoint, Size rectangleSize) =>
         new()
         {
             X = (int)Math.Round(spiralPoint.X - (rectangleSize.Width / 2.0)),
             Y = (int)Math.Round(spiralPoint.Y - (rectangleSize.Height / 2.0)),
         };
+
+    private double GetSpiralStretchingSpeed(Size rectangleSize)
+    {
+        var turnSpacing = Math.Min(rectangleSize.Width, rectangleSize.Height) / _turnSpacingDivisor;
+        var radialGrowthPerRadian = turnSpacing / (2 * Math.PI);
+        return radialGrowthPerRadian;
+    }
+
+    private double GetAngleStep(double radial, double radialGrowthPerRadian)
+    {
+        var angleSpeed = Math.Sqrt((radialGrowthPerRadian * radialGrowthPerRadian) + (radial * radial));
+        return Math.Min(_searchStepPixels / angleSpeed, MaxAngleStepRadians);
+    }
 
     private IEnumerable<(PointF Point, double Angle)> GetSpiralPoints(Size rectangleSize, double startAngle)
     {
