@@ -48,7 +48,7 @@ var layouter = container.Resolve<ICloudLayouter>(TypedParameter.From(settings));
 var visualizer = container.Resolve<ICloudVisualizer>();
 
 
-var parsedWords = await parser.Parse(text, font);
+var parsedWords = await parser.GetTagWordsAsync(text, font);
 
 var words = parsedWords.Select(word =>
 {

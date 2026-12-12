@@ -4,5 +4,5 @@ using TagCloud.App.Model;
 
 public interface ITagWordParser
 {
-    Task<IReadOnlyList<TagWord>> Parse(string text, string font);
+    Task<IReadOnlyList<TagWord>> GetTagWordsAsync(string text, string font);
 }

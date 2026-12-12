@@ -1,6 +1,7 @@
 namespace TagCloud.Text;
 
 using System.Drawing;
+using System.Globalization;
 using Mystem.Net;
 using SkiaSharp;
 using TagCloud.App.Interfaces;
@@ -11,9 +12,13 @@ public class HunspellParser : ITagWordParser
     private const int BaseFontSize = 14;
     private const int WeightStep = 4;
 
-    public async Task<IReadOnlyList<TagWord>> Parse(string text, string font)
+    public async Task<IReadOnlyList<TagWord>> GetTagWordsAsync(string text, string font)
     {
-        var weightedWords = await GetWeightedWordsAsync(text);
+        var lowerText = text.ToLower(CultureInfo.GetCultureInfo("ru-RU"));
+
+        var cleanedWords = await NormalizeTextToLemmasAsync(lowerText);
+
+        var weightedWords = GetWeightedWords(cleanedWords);
 
         using var typeFace = SKTypeface.FromFamilyName(font);
 
@@ -32,16 +37,11 @@ public class HunspellParser : ITagWordParser
         return words;
     }
 
-    private static async Task<Dictionary<string, int>> GetWeightedWordsAsync(string text)
+    private static Dictionary<string, int> GetWeightedWords(string[] words)
     {
         var weightedWords = new Dictionary<string, int>();
 
-        var words = text.Split(' ');
-
-        using var mystem = new Mystem();
-        var lemmas = await mystem.Mystem.Lemmatize(text);
-
-        foreach (var lemma in lemmas)
+        foreach (var lemma in words)
         {
             if (!weightedWords.TryAdd(lemma, 1))
             {
@@ -50,5 +50,15 @@ public class HunspellParser : ITagWordParser
         }
 
         return weightedWords;
+    }
+
+    private static async Task<string[]> NormalizeTextToLemmasAsync(string text)
+    {
+        using var mystem = new Mystem();
+        var lemmas = await mystem.Mystem.Lemmatize(text);
+
+        // убирание скучных слов, избирание частей речи и прочее предлагается реализовать вот здесь
+
+        return lemmas;
     }
 }
