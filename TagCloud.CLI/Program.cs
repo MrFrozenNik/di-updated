@@ -42,12 +42,15 @@ var settings = new LayouterSettings()
 var font = "sans-serif";
 var color = "#000000";
 
-using var container = builder.Build();
+await using var container = builder.Build();
 var parser = container.Resolve<ITagWordParser>();
 var layouter = container.Resolve<ICloudLayouter>(TypedParameter.From(settings));
 var visualizer = container.Resolve<ICloudVisualizer>();
 
-var words = parser.Parse(text, font).Select(word =>
+
+var parsedWords = await parser.Parse(text, font);
+
+var words = parsedWords.Select(word =>
 {
     var bounds = layouter.PutNextRectangle(word.PixelSize);
     return new PlacedWord(word.Value, bounds, word.FontSize);

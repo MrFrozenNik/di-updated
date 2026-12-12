@@ -1,6 +1,7 @@
 namespace TagCloud.Text;
 
 using System.Drawing;
+using Mystem.Net;
 using SkiaSharp;
 using TagCloud.App.Interfaces;
 using TagCloud.App.Model;
@@ -10,12 +11,14 @@ public class HunspellParser : ITagWordParser
     private const int BaseFontSize = 14;
     private const int WeightStep = 4;
 
-    public IReadOnlyList<TagWord> Parse(string text, string font)
+    public async Task<IReadOnlyList<TagWord>> Parse(string text, string font)
     {
+        var weightedWords = await GetWeightedWordsAsync(text);
+
         using var typeFace = SKTypeface.FromFamilyName(font);
 
         var words = new List<TagWord>();
-        foreach (var weightedWord in GetWeightedWords(text))
+        foreach (var weightedWord in weightedWords)
         {
             var fontSize = BaseFontSize + (WeightStep * weightedWord.Value);
 
@@ -29,16 +32,20 @@ public class HunspellParser : ITagWordParser
         return words;
     }
 
-    private static Dictionary<string, int> GetWeightedWords(string text)
+    private static async Task<Dictionary<string, int>> GetWeightedWordsAsync(string text)
     {
         var weightedWords = new Dictionary<string, int>();
 
         var words = text.Split(' ');
-        foreach (var word in words)
+
+        using var mystem = new Mystem();
+        var lemmas = await mystem.Mystem.Lemmatize(text);
+
+        foreach (var lemma in lemmas)
         {
-            if (!weightedWords.TryAdd(word, 1))
+            if (!weightedWords.TryAdd(lemma, 1))
             {
-                weightedWords[word] += 1;
+                weightedWords[lemma] += 1;
             }
         }
 
