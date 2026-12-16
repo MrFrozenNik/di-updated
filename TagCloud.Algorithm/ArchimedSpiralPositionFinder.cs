@@ -1,17 +1,17 @@
-namespace TagCloud.Algorithm;
-
 using System.Drawing;
 using TagCloud.Algorithm.Interfaces;
 using TagCloud.App.Model;
+
+namespace TagCloud.Algorithm;
 
 internal class ArchimedSpiralPositionFinder(LayouterSettings settings) : IRectanglePositionFinder
 {
     private const double MaxAngleStepRadians = Math.PI / 18;
     private static readonly PointF SpiralCenter = new(0, 0);
 
-    private readonly double _searchStepPixels = settings.SearchStepPixels;
-    private readonly double _turnSpacingDivisor = settings.TurnSpacingDivisor;
-    private readonly Dictionary<Size, double> _lastAngleBySize = new();
+    private readonly double searchStepPixels = settings.SearchStepPixels;
+    private readonly double turnSpacingDivisor = settings.TurnSpacingDivisor;
+    private readonly Dictionary<Size, double> lastAngleBySize = new();
 
     public Point GetNextRectanglePosition(Size rectangleSize, IRectangleGrid grid)
     {
@@ -23,7 +23,7 @@ internal class ArchimedSpiralPositionFinder(LayouterSettings settings) : IRectan
                 "Rectangle's size must be positive integer!");
         }
 
-        var startAngle = _lastAngleBySize.GetValueOrDefault(rectangleSize);
+        var startAngle = lastAngleBySize.GetValueOrDefault(rectangleSize);
 
         foreach (var (spiralPoint, angle) in GetSpiralPoints(rectangleSize, startAngle))
         {
@@ -33,7 +33,7 @@ internal class ArchimedSpiralPositionFinder(LayouterSettings settings) : IRectan
                 continue;
             }
 
-            _lastAngleBySize[rectangleSize] = angle;
+            lastAngleBySize[rectangleSize] = angle;
             return rectangleLeftTop;
         }
 
@@ -49,7 +49,7 @@ internal class ArchimedSpiralPositionFinder(LayouterSettings settings) : IRectan
 
     private double GetSpiralStretchingSpeed(Size rectangleSize)
     {
-        var turnSpacing = Math.Min(rectangleSize.Width, rectangleSize.Height) / _turnSpacingDivisor;
+        var turnSpacing = Math.Min(rectangleSize.Width, rectangleSize.Height) / turnSpacingDivisor;
         var radialGrowthPerRadian = turnSpacing / (2 * Math.PI);
         return radialGrowthPerRadian;
     }
@@ -57,7 +57,7 @@ internal class ArchimedSpiralPositionFinder(LayouterSettings settings) : IRectan
     private double GetAngleStep(double radial, double radialGrowthPerRadian)
     {
         var angleSpeed = Math.Sqrt((radialGrowthPerRadian * radialGrowthPerRadian) + (radial * radial));
-        return Math.Min(_searchStepPixels / angleSpeed, MaxAngleStepRadians);
+        return Math.Min(searchStepPixels / angleSpeed, MaxAngleStepRadians);
     }
 
     private IEnumerable<(PointF Point, double Angle)> GetSpiralPoints(Size rectangleSize, double startAngle)

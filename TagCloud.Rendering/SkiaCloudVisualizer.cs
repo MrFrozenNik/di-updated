@@ -1,14 +1,14 @@
-namespace TagCloud.Rendering;
-
 using System.Drawing;
 using SkiaSharp;
 using TagCloud.App.Interfaces;
 using TagCloud.App.Model;
 
+namespace TagCloud.Rendering;
+
 public class SkiaCloudVisualizer : ICloudVisualizer
 {
     private const int Padding = 5;
-    private readonly SKColor _backgroundColor = SKColors.White;
+    private readonly SKColor backgroundColor = SKColors.White;
 
     public byte[] DrawColoredRectangles(IReadOnlyList<PlacedWord> words, string color, string font)
     {
@@ -23,7 +23,7 @@ public class SkiaCloudVisualizer : ICloudVisualizer
         paint.Color = ParseColor(color);
         paint.IsAntialias = true;
 
-        canvas.Clear(_backgroundColor);
+        canvas.Clear(backgroundColor);
         canvas.Translate(Padding - (float)bounds.Left, Padding - (float)bounds.Top);
 
         foreach (var word in words)

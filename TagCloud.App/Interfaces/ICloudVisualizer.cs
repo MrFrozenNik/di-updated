@@ -1,6 +1,6 @@
-namespace TagCloud.App.Interfaces;
-
 using TagCloud.App.Model;
+
+namespace TagCloud.App.Interfaces;
 
 public interface ICloudVisualizer
 {

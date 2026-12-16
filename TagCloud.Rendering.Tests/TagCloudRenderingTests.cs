@@ -1,7 +1,7 @@
-namespace TagCloud.Rendering.Tests;
-
 using FluentAssertions;
 using NUnit.Framework;
+
+namespace TagCloud.Rendering.Tests;
 
 public class TagCloudRenderingTests
 {

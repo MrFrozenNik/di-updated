@@ -1,7 +1,7 @@
-namespace TagCloud.Text.Tests;
-
 using FluentAssertions;
 using NUnit.Framework;
+
+namespace TagCloud.Text.Tests;
 
 public class TagCloudTextTests
 {

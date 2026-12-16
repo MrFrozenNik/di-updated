@@ -1,7 +1,7 @@
-namespace TagCloud.CLI.Tests;
-
 using FluentAssertions;
 using NUnit.Framework;
+
+namespace TagCloud.CLI.Tests;
 
 public class TagCloudCliTests
 {

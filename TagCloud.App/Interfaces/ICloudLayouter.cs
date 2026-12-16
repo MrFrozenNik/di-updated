@@ -1,6 +1,6 @@
-namespace TagCloud.App.Interfaces;
-
 using System.Drawing;
+
+namespace TagCloud.App.Interfaces;
 
 public interface ICloudLayouter
 {

@@ -1,6 +1,6 @@
-namespace TagCloud.Algorithm.Interfaces;
-
 using System.Drawing;
+
+namespace TagCloud.Algorithm.Interfaces;
 
 public interface IRectanglePositionFinder
 {

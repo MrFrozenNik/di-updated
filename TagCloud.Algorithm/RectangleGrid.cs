@@ -1,21 +1,21 @@
-namespace TagCloud.Algorithm;
-
 using System.Drawing;
 using TagCloud.Algorithm.Interfaces;
 using TagCloud.App.Model;
 
+namespace TagCloud.Algorithm;
+
 internal class RectangleGrid(LayouterSettings settings) : IRectangleGrid
 {
-    private readonly Dictionary<(int, int), List<Rectangle>> _grid = new();
+    private readonly Dictionary<(int, int), List<Rectangle>> grid = new();
 
     public void Add(Rectangle rectangle)
     {
         foreach (var cell in GetCoveredCells(rectangle))
         {
-            if (!_grid.TryGetValue(cell, out var list))
+            if (!grid.TryGetValue(cell, out var list))
             {
-                _grid[cell] = [];
-                list = _grid[cell];
+                grid[cell] = [];
+                list = grid[cell];
             }
 
             list.Add(rectangle);
@@ -23,7 +23,7 @@ internal class RectangleGrid(LayouterSettings settings) : IRectangleGrid
     }
 
     public bool IntersectsAny(Rectangle candidate) => GetCoveredCells(candidate).Any(cell =>
-        _grid.TryGetValue(cell, out var list) && list.Any(r => r.IntersectsWith(candidate)));
+        grid.TryGetValue(cell, out var list) && list.Any(r => r.IntersectsWith(candidate)));
 
     private IEnumerable<(int X, int Y)> GetCoveredCells(Rectangle rectangle)
     {

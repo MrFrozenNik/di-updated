@@ -1,11 +1,10 @@
-namespace TagCloud.Text;
-
 using System.Drawing;
 using System.Globalization;
-using Mystem.Net;
 using SkiaSharp;
 using TagCloud.App.Interfaces;
 using TagCloud.App.Model;
+
+namespace TagCloud.Text;
 
 public class HunspellParser : ITagWordParser
 {
@@ -54,7 +53,7 @@ public class HunspellParser : ITagWordParser
 
     private static async Task<string[]> NormalizeTextToLemmasAsync(string text)
     {
-        using var mystem = new Mystem();
+        using var mystem = new Mystem.Net.Mystem();
         var lemmas = await mystem.Mystem.Lemmatize(text);
 
         // убирание скучных слов, избирание частей речи и прочее предлагается реализовать вот здесь
