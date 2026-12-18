@@ -7,3 +7,6 @@ dotnet_diagnostic.SA1309.severity = none
 
 dotnet_diagnostic.SA1200.severity = warning
 csharp_using_directive_placement = outside_namespace
+
+
+dotnet_diagnostic.SA1602.severity = none

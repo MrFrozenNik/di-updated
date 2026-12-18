@@ -13,4 +13,10 @@
       </PackageReference>
     </ItemGroup>
 
+    <ItemGroup>
+      <Reference Include="Autofac">
+        <HintPath>..\..\..\.nuget\packages\autofac\9.3.5\lib\net10.0\Autofac.dll</HintPath>
+      </Reference>
+    </ItemGroup>
+
 </Project>

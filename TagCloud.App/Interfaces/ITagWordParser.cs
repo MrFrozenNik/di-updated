@@ -4,5 +4,5 @@ namespace TagCloud.App.Interfaces;
 
 public interface ITagWordParser
 {
-    Task<IReadOnlyList<TagWord>> GetTagWordsAsync(string text, string font);
+    Task<IReadOnlyList<TagWord>> GetTagWordsAsync(string text, TextSettings settings);
 }
