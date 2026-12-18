@@ -1,64 +1,96 @@
-﻿// See https://aka.ms/new-console-template for more information
-
+using System.Drawing;
 using Autofac;
-using TagCloud.Algorithm;
+using ConsoleAppFramework;
 using TagCloud.App.Interfaces;
 using TagCloud.App.Model;
-using TagCloud.Rendering;
-using TagCloud.Text;
+using TagCloud.Composition;
 
-Console.WriteLine("TagCloud CLI!");
+namespace TagCloud.CLI;
 
-Console.Write("Введите текст, который станет облаком тегов: ");
-var text = Console.ReadLine();
-
-if (string.IsNullOrEmpty(text))
+public static class Program
 {
-    Console.WriteLine("Вы не ввели текст!");
-    return 0;
+    public static async Task Main(string[] args)
+    {
+        await ConsoleApp.RunAsync(args, GenerateAsync);
+
+        if (args.Length == 0 || args.Any(arg => arg is "-h" or "--help"))
+        {
+            PrintAvailableFilters();
+        }
+    }
+
+    /// <summary>
+    /// Генерация облаков тегов по исходному тексту
+    /// </summary>
+    /// <param name="input">Путь к текстовому файлу(форматы .txt, .doc, .docx). </param>
+    /// <param name="output">Путь к папке, в которую попадут изображения облаков тегов</param>
+    /// <param name="filters">Фильтры слов, которые нужно исключить (можно указать несколько).</param>
+    /// <param name="algSettings">Настройки алгоритма раскладки облака (можно указать несколько).</param>
+    /// <param name="font">Название шрифта. Необязательный параметр.</param>
+    /// <param name="width">Ширина изображения в пикселях. Необязательный параметр.</param>
+    /// <param name="height">Высота изображения в пикселях. Необязательный параметр.</param>
+    /// <param name="colors">Цвета для слов в формате HEX(напр, #000000), можно указать несколько, разделив запятыми. Необязательный параметр.</param>
+    private static async Task GenerateAsync(
+        string input,
+        string output,
+        string[] filters,
+        LayouterSettings[] algSettings,
+        string? font = null,
+        int? width = null,
+        int? height = null,
+        string[]? colors = null)
+    {
+        if (colors is null or { Length: 0 })
+        {
+            colors = ["#000000"];
+        }
+
+        font ??= "Arial";
+
+        var text = await File.ReadAllTextAsync(input);
+
+        var textSettings = new TextSettings(filters.ToHashSet());
+
+        RenderSettings renderSettings;
+        if (width is not null && height is not null)
+        {
+            renderSettings = new RenderSettings(font, colors, new Size(width.Value, height.Value));
+        }
+        else
+        {
+            renderSettings = new RenderSettings(font, colors);
+        }
+
+        using var container = ContainerFactory.CreateBaseBuilder().Build();
+
+        var generator = container.Resolve<TagCloudGenerator>();
+
+        var results = await generator.GenerateAsync(text, textSettings, renderSettings, algSettings);
+        await SaveResultsAsync(results, output);
+    }
+
+    private static async Task SaveResultsAsync(IReadOnlyList<byte[]> results, string output)
+    {
+        Directory.CreateDirectory(output);
+
+        for (var i = 0; i < results.Count; i++)
+        {
+            var path = Path.Combine(output, $"cloud_{i + 1}.png");
+            await File.WriteAllBytesAsync(path, results[i]);
+        }
+    }
+
+    private static void PrintAvailableFilters()
+    {
+        using var container = ContainerFactory.CreateBaseBuilder().Build();
+
+        var provider = container.Resolve<IFilterProvider>();
+
+        Console.WriteLine("\nДоступные фильтры:");
+
+        foreach (var filter in provider.GetAvailableFilters())
+        {
+            Console.WriteLine($"  {filter.Id,-25} {filter.Name}");
+        }
+    }
 }
-
-Console.Write("Введите путь, куда хотите сохранить облако тегов: ");
-var path = Console.ReadLine();
-
-if (string.IsNullOrEmpty(path))
-{
-    Console.WriteLine("Вы не ввели текст!");
-    return 0;
-}
-
-var builder = new ContainerBuilder();
-builder.RegisterType<HunspellParser>().AsImplementedInterfaces();
-builder.RegisterType<SkiaCloudVisualizer>().AsImplementedInterfaces();
-builder.RegisterType<CircularCloudLayouter>().AsImplementedInterfaces().InstancePerDependency();
-
-var settings = new LayouterSettings()
-{
-    CellSize = 5,
-    SearchStepPixels = 2.0,
-    TurnSpacingDivisor = 8.0,
-};
-
-var font = "sans-serif";
-var color = "#000000";
-
-await using var container = builder.Build();
-var parser = container.Resolve<ITagWordParser>();
-var layouter = container.Resolve<ICloudLayouter>(TypedParameter.From(settings));
-var visualizer = container.Resolve<ICloudVisualizer>();
-
-
-var parsedWords = await parser.GetTagWordsAsync(text, font);
-
-var words = parsedWords.Select(word =>
-{
-    var bounds = layouter.PutNextRectangle(word.PixelSize);
-    return new PlacedWord(word.Value, bounds, word.FontSize);
-}).ToArray();
-
-var png = visualizer.DrawColoredRectangles(words, color, font);
-
-File.WriteAllBytes(path, png);
-Console.WriteLine($"Облако сохранено в  {Path.GetFullPath(path)}");
-
-return 0;

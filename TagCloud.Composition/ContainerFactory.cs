@@ -15,6 +15,7 @@ public class ContainerFactory
         builder.RegisterModule<RenderingModule>();
         builder.RegisterModule<AlgorithmModule>();
 
+        builder.RegisterType<TagCloudGenerator>();
         return builder;
     }
 }
