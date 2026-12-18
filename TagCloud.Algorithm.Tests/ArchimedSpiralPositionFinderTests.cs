@@ -25,12 +25,12 @@ public class ArchimedSpiralPositionFinderTests
             .ReturnsLazily((Rectangle candidate) => rectangles.Any(candidate.IntersectsWith));
     }
 
-    [TestCase(0, 10)]
-    [TestCase(10, 0)]
-    [TestCase(0, 0)]
-    [TestCase(-1, -1)]
-    [TestCase(-1, 10)]
-    [TestCase(10, -1)]
+    [TestCase(0, 10, TestName = "Zero Width")]
+    [TestCase(10, 0, TestName = "Zero Height")]
+    [TestCase(0, 0, TestName = "Zero Sides")]
+    [TestCase(-1, -1, TestName = "Negative Sides")]
+    [TestCase(-1, 10, TestName = "Negative Width")]
+    [TestCase(10, -1, TestName = "Negative Height")]
     public void GetNextRectanglePosition_ShouldThrow_WhenSizeIsInvalid(int width, int height)
     {
         var action = () => finder.GetNextRectanglePosition(new Size(width, height), grid);
