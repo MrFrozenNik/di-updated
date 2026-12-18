@@ -13,6 +13,8 @@
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
+        <InternalsVisibleTo Include="TagCloud.FileProcessing.Tests" />
+        <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
         <ProjectReference Include="../TagCloud.App/TagCloud.App.csproj" />
     </ItemGroup>
 </Project>

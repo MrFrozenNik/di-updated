@@ -23,7 +23,7 @@ public class PaletteParserTests
         palette.Should().Equal(new SKColor(expected));
     }
 
-    [TestCase(TestName = "Color order and duplicates")]
+    [Test]
     public void ParsePalette_ShouldPreserveOrderAndDuplicates()
     {
         // Arrange
