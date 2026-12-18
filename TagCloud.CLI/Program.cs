@@ -30,6 +30,9 @@ public static class Program
     /// <param name="width">Ширина изображения в пикселях. Необязательный параметр.</param>
     /// <param name="height">Высота изображения в пикселях. Необязательный параметр.</param>
     /// <param name="colors">Цвета для слов в формате HEX(напр, #000000), можно указать несколько, разделив запятыми. Необязательный параметр.</param>
+    /// <param name="baseFontSize">Базовый размер шрифта в пикселях. Необязательный параметр.</param>
+    /// <param name="weightStep">На сколько пикселей увеличивать размер шрифта за каждое вхождение слова. Необязательный параметр.</param>
+    /// <param name="wordPadding">Отступ с каждой стороны слова в пикселях. Необязательный параметр.</param>
     private static async Task GenerateAsync(
         string input,
         string output,
@@ -38,7 +41,10 @@ public static class Program
         string? font = null,
         int? width = null,
         int? height = null,
-        string[]? colors = null)
+        string[]? colors = null,
+        int baseFontSize = 14,
+        int weightStep = 8,
+        int wordPadding = 2)
     {
         if (colors is null or { Length: 0 })
         {
@@ -49,15 +55,8 @@ public static class Program
 
         var textSettings = new TextSettings(filters.ToHashSet());
 
-        RenderSettings renderSettings;
-        if (width is not null && height is not null)
-        {
-            renderSettings = new RenderSettings(font, colors, new Size(width.Value, height.Value));
-        }
-        else
-        {
-            renderSettings = new RenderSettings(font, colors);
-        }
+        Size? imageSize = width.HasValue && height.HasValue ? new Size(width.Value, height.Value) : null;
+        var renderSettings = new RenderSettings(font, colors, imageSize, baseFontSize, weightStep, wordPadding);
 
         using var container = ContainerFactory.CreateBaseBuilder().Build();
         var text = await container.Resolve<IFileTextReader>().ReadAsync(input);
