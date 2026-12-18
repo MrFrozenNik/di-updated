@@ -15,6 +15,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <InternalsVisibleTo Include="TagCloud.Text.Tests" />
         <ProjectReference Include="..\TagCloud.App\TagCloud.App.csproj"/>
     </ItemGroup>
 

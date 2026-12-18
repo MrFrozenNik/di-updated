@@ -22,4 +22,8 @@
         </PackageReference>
     </ItemGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="../TagCloud.Rendering/TagCloud.Rendering.csproj" />
+    </ItemGroup>
+
 </Project>
