@@ -2,55 +2,81 @@ using System.Drawing;
 using SkiaSharp;
 using TagCloud.App.Interfaces;
 using TagCloud.App.Model;
+using TagCloud.Rendering.Interfaces;
 
 namespace TagCloud.Rendering;
 
-public class SkiaCloudVisualizer : ICloudVisualizer
+public class SkiaCloudVisualizer(IWordColorProvider colorProvider, IPaletteParser parser) : ICloudVisualizer
 {
     private const int Padding = 5;
-    private readonly SKColor backgroundColor = SKColors.White;
 
-    public byte[] DrawColoredRectangles(IReadOnlyList<PlacedWord> words, string color, string font)
+    public byte[] Render(IReadOnlyList<PlacedWord> words, RenderSettings settings)
     {
-        var bounds = words.Select(word => word.Bounds).DefaultIfEmpty(Rectangle.Empty).Aggregate(Rectangle.Union);
+        var palette = parser.ParsePalette(settings.Colors);
+        var bounds = GetCloudBounds(words);
 
-        using var bitmap = new SKBitmap(bounds.Width + (2 * Padding), bounds.Height + (2 * Padding));
+        var imageSize = settings.ImageSize ?? new Size(bounds.Width + (2 * Padding), bounds.Height + (2 * Padding));
+
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(imageSize.Width, 2 * Padding);
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(imageSize.Height, 2 * Padding);
+
+        using var bitmap = new SKBitmap(imageSize.Width, imageSize.Height);
         using var canvas = new SKCanvas(bitmap);
-        using var typeFace = SKTypeface.FromFamilyName(font);
-        using var skFont = new SKFont(typeFace);
 
-        using var paint = new SKPaint();
-        paint.Color = ParseColor(color);
-        paint.IsAntialias = true;
+        canvas.Clear(SKColors.White);
+        TransformCanvas(canvas, bounds, imageSize);
 
-        canvas.Clear(backgroundColor);
-        canvas.Translate(Padding - (float)bounds.Left, Padding - (float)bounds.Top);
-
-        foreach (var word in words)
-        {
-            skFont.Size = word.FontSize;
-            skFont.MeasureText(word.Text, out var textBounds);
-            canvas.DrawText(
-                word.Text,
-                word.Bounds.Left - textBounds.Left,
-                word.Bounds.Top - textBounds.Top,
-                SKTextAlign.Left,
-                skFont,
-                paint);
-        }
+        DrawWords(canvas, words, settings.FontFamily, palette);
 
         using var image = SKImage.FromBitmap(bitmap);
         using var data = image.Encode(SKEncodedImageFormat.Png, 100);
+
         return data.ToArray();
     }
 
-    private static SKColor ParseColor(string color)
+    private static (float X, float Y) GetCenteredWordCoordinates(PlacedWord word, SKRect textBounds)
     {
-        if (!SKColor.TryParse(color, out var skColor))
-        {
-            skColor = SKColors.Black;
-        }
+        var x = word.Bounds.Left + (word.Bounds.Width / 2f) - textBounds.MidX;
+        var y = word.Bounds.Top + (word.Bounds.Height / 2f) - textBounds.MidY;
+        return (x, y);
+    }
 
-        return skColor;
+
+    private static void TransformCanvas(SKCanvas canvas, Rectangle bounds, Size imageSize)
+    {
+        var scaleX = (imageSize.Width - (2f * Padding)) / bounds.Width;
+        var scaleY = (imageSize.Height - (2f * Padding)) / bounds.Height;
+
+        var scale = Math.Min(scaleX, scaleY);
+
+        canvas.Translate(imageSize.Width / 2f, imageSize.Height / 2f);
+        canvas.Scale(scale);
+        canvas.Translate(-bounds.Left - (bounds.Width / 2f), -bounds.Top - (bounds.Height / 2f));
+    }
+
+
+    private static Rectangle GetCloudBounds(IReadOnlyList<PlacedWord> words) => words.Select(word => word.Bounds)
+        .DefaultIfEmpty(new Rectangle(0, 0, 1, 1)).Aggregate(Rectangle.Union);
+
+    private void DrawWords(
+        SKCanvas canvas,
+        IReadOnlyList<PlacedWord> words,
+        string fontFamily,
+        IReadOnlyList<SKColor> palette)
+    {
+        using var typeFace = SKTypeface.FromFamilyName(fontFamily);
+        using var font = new SKFont(typeFace);
+
+        using var paint = new SKPaint();
+
+        foreach (var word in words)
+        {
+            font.Size = word.FontSize;
+            paint.Color = colorProvider.GetColor(word, palette);
+            font.MeasureText(word.Text, out var textBounds);
+
+            var (x, y) = GetCenteredWordCoordinates(word, textBounds);
+            canvas.DrawText(word.Text, x, y, SKTextAlign.Left, font, paint);
+        }
     }
 }

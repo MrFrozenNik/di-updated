@@ -4,5 +4,5 @@ namespace TagCloud.App.Interfaces;
 
 public interface ICloudVisualizer
 {
-    byte[] DrawColoredRectangles(IReadOnlyList<PlacedWord> words, string color, string font);
+    byte[] Render(IReadOnlyList<PlacedWord> words, RenderSettings settings);
 }
