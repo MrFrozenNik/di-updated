@@ -5,11 +5,8 @@ using TagCloud.App.Model;
 
 namespace TagCloud.Algorithm;
 
-public class CircularCloudLayouter(LayouterSettings settings) : ICloudLayouter
+public class CircularCloudLayouter(IRectangleGrid grid, IRectanglePositionFinder finder) : ICloudLayouter
 {
-    private readonly IRectangleGrid grid = new RectangleGrid(settings);
-    private readonly IRectanglePositionFinder finder = new ArchimedSpiralPositionFinder(settings);
-
     public Rectangle PutNextRectangle(Size rectangleSize)
     {
         var nextPosition = finder.GetNextRectanglePosition(rectangleSize, grid);

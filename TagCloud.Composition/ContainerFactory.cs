@@ -1,4 +1,6 @@
 using Autofac;
+using TagCloud.Algorithm;
+using TagCloud.Rendering;
 using TagCloud.Text;
 
 namespace TagCloud.Composition;
@@ -10,6 +12,8 @@ public class ContainerFactory
         var builder = new ContainerBuilder();
 
         builder.RegisterModule<TextModule>();
+        builder.RegisterModule<RenderingModule>();
+        builder.RegisterModule<AlgorithmModule>();
 
         return builder;
     }
