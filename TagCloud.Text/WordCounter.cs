@@ -4,6 +4,5 @@ namespace TagCloud.Text;
 
 internal class WordCounter : IWordCounter
 {
-    public Dictionary<string, int> GetWeightedWords(string[] words)
-        => words.CountBy(word => word).ToDictionary();
+    public Dictionary<string, int> GetWeightedWords(string[] words) => words.CountBy(word => word).ToDictionary();
 }

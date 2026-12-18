@@ -16,6 +16,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\TagCloud.Algorithm\TagCloud.Algorithm.csproj" />
+      <ProjectReference Include="..\TagCloud.FileProcessing\TagCloud.FileProcessing.csproj" />
       <ProjectReference Include="..\TagCloud.Rendering\TagCloud.Rendering.csproj" />
       <ProjectReference Include="..\TagCloud.Text\TagCloud.Text.csproj" />
     </ItemGroup>

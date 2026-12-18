@@ -10,8 +10,7 @@ public class TextModule : Module
         builder.RegisterType<StringLemmatizer>().AsImplementedInterfaces();
         builder.RegisterType<WordCounter>().AsImplementedInterfaces();
 
-        builder.RegisterAssemblyTypes(typeof(TextModule).Assembly).AssignableTo<IWordFilter>()
-            .AsImplementedInterfaces();
+        builder.RegisterAssemblyTypes(typeof(TextModule).Assembly).AssignableTo<IWordFilter>().AsImplementedInterfaces();
         builder.RegisterType<FilterProvider>().AsImplementedInterfaces();
 
         builder.RegisterType<TagWordParser>().AsImplementedInterfaces();

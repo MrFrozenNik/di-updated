@@ -17,10 +17,7 @@ internal class ArchimedSpiralPositionFinder(LayouterSettings settings) : IRectan
     {
         if (rectangleSize.Height <= 0 || rectangleSize.Width <= 0)
         {
-            throw new ArgumentOutOfRangeException(
-                nameof(rectangleSize),
-                rectangleSize,
-                "Rectangle's size must be positive integer!");
+            throw new ArgumentOutOfRangeException(nameof(rectangleSize), rectangleSize, "Rectangle's size must be positive integer!");
         }
 
         var startAngle = lastAngleBySize.GetValueOrDefault(rectangleSize);

@@ -22,8 +22,8 @@ public static class Program
     /// <summary>
     /// Генерация облаков тегов по исходному тексту
     /// </summary>
-    /// <param name="input">Путь к текстовому файлу(форматы .txt, .doc, .docx). </param>
-    /// <param name="output">Путь к папке, в которую попадут изображения облаков тегов</param>
+    /// <param name="input">Путь к текстовому файлу. Поддерживаемые расширения: .txt, .doc, .docx.</param>
+    /// <param name="output">Путь к папке, в которую попадут изображения облаков тегов.</param>
     /// <param name="filters">Фильтры слов, которые нужно исключить (можно указать несколько).</param>
     /// <param name="algSettings">Настройки алгоритма раскладки облака (можно указать несколько).</param>
     /// <param name="font">Название шрифта. Необязательный параметр.</param>
@@ -47,8 +47,6 @@ public static class Program
 
         font ??= "Arial";
 
-        var text = await File.ReadAllTextAsync(input);
-
         var textSettings = new TextSettings(filters.ToHashSet());
 
         RenderSettings renderSettings;
@@ -62,7 +60,7 @@ public static class Program
         }
 
         using var container = ContainerFactory.CreateBaseBuilder().Build();
-
+        var text = await container.Resolve<IFileTextReader>().ReadAsync(input);
         var generator = container.Resolve<TagCloudGenerator>();
 
         var results = await generator.GenerateAsync(text, textSettings, renderSettings, algSettings);
