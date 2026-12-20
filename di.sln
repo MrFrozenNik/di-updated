@@ -28,6 +28,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloud.FileProcessing.Tes
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloud.Composition.Tests", "TagCloud.Composition.Tests\TagCloud.Composition.Tests.csproj", "{C8BBFAC6-3BE3-4E21-BD2D-69BEF05EC08E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TagCloud.Web.Tests", "TagCloud.Web.Tests\TagCloud.Web.Tests.csproj", "{9187A30F-6D89-424E-9492-A921C2F1555F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -206,6 +208,18 @@ Global
 		{C8BBFAC6-3BE3-4E21-BD2D-69BEF05EC08E}.Release|x64.Build.0 = Release|Any CPU
 		{C8BBFAC6-3BE3-4E21-BD2D-69BEF05EC08E}.Release|x86.ActiveCfg = Release|Any CPU
 		{C8BBFAC6-3BE3-4E21-BD2D-69BEF05EC08E}.Release|x86.Build.0 = Release|Any CPU
+		{9187A30F-6D89-424E-9492-A921C2F1555F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9187A30F-6D89-424E-9492-A921C2F1555F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9187A30F-6D89-424E-9492-A921C2F1555F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9187A30F-6D89-424E-9492-A921C2F1555F}.Debug|x64.Build.0 = Debug|Any CPU
+		{9187A30F-6D89-424E-9492-A921C2F1555F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9187A30F-6D89-424E-9492-A921C2F1555F}.Debug|x86.Build.0 = Debug|Any CPU
+		{9187A30F-6D89-424E-9492-A921C2F1555F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9187A30F-6D89-424E-9492-A921C2F1555F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9187A30F-6D89-424E-9492-A921C2F1555F}.Release|x64.ActiveCfg = Release|Any CPU
+		{9187A30F-6D89-424E-9492-A921C2F1555F}.Release|x64.Build.0 = Release|Any CPU
+		{9187A30F-6D89-424E-9492-A921C2F1555F}.Release|x86.ActiveCfg = Release|Any CPU
+		{9187A30F-6D89-424E-9492-A921C2F1555F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

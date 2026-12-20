@@ -12,15 +12,8 @@ using TagCloud.Web.Models;
 namespace TagCloud.Web.Controllers;
 
 [ApiController]
-public class TagCloudController : ControllerBase
+public class TagCloudController(IMapper mapper) : ControllerBase
 {
-    private readonly IMapper mapper;
-
-    public TagCloudController(IMapper mapper)
-    {
-        this.mapper = mapper;
-    }
-
     [HttpPost("/tagcloud/generate")]
     public async Task<IActionResult> GenerateAsync([FromForm] GenerateImageDto dto)
     {
@@ -50,5 +43,14 @@ public class TagCloudController : ControllerBase
         }
 
         return File(zipStream.ToArray(), "application/zip", "tagclouds.zip");
+    }
+
+    [HttpGet("/filters")]
+    public IActionResult GetFilters()
+    {
+        using var container = ContainerFactory.CreateBaseBuilder().Build();
+        var provider = container.Resolve<IFilterProvider>();
+
+        return Ok(provider.GetAvailableFilters());
     }
 }
