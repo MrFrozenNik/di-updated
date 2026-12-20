@@ -11,6 +11,7 @@ public class GenerateImageDto
 
     public HashSet<string> Filters { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
+    [Required]
     [MinLength(1)]
     public List<LayouterSettingsDto> AlgSettings { get; set; } = [];
 

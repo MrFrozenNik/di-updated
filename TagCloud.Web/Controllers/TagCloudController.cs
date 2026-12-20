@@ -3,7 +3,6 @@ using System.IO.Compression;
 using Autofac;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
-using Newtonsoft.Json;
 using TagCloud.App.Interfaces;
 using TagCloud.App.Model;
 using TagCloud.Composition;
@@ -15,6 +14,10 @@ namespace TagCloud.Web.Controllers;
 public class TagCloudController(IMapper mapper) : ControllerBase
 {
     [HttpPost("/tagcloud/generate")]
+    [Consumes("multipart/form-data")]
+    [Produces("application/zip")]
+    [ProducesResponseType(typeof(FileContentResult), StatusCodes.Status200OK, "application/zip")]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> GenerateAsync([FromForm] GenerateImageDto dto)
     {
         var textSettings = new TextSettings(dto.Filters);
@@ -46,6 +49,8 @@ public class TagCloudController(IMapper mapper) : ControllerBase
     }
 
     [HttpGet("/filters")]
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(IReadOnlyList<FilterInfo>), StatusCodes.Status200OK)]
     public IActionResult GetFilters()
     {
         using var container = ContainerFactory.CreateBaseBuilder().Build();
