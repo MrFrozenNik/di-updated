@@ -58,7 +58,7 @@ public static class Program
         Size? imageSize = width.HasValue && height.HasValue ? new Size(width.Value, height.Value) : null;
         var renderSettings = new RenderSettings(font, colors, imageSize, baseFontSize, weightStep, wordPadding);
 
-        using var container = ContainerFactory.CreateBaseBuilder().Build();
+        await using var container = ContainerFactory.CreateBaseBuilder().Build();
         var text = await container.Resolve<IFileTextReader>().ReadAsync(input);
         var generator = container.Resolve<TagCloudGenerator>();
 
