@@ -1,5 +1,7 @@
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
+using TagCloud.App.Model;
+using TagCloud.Web.Models;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +11,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSwaggerGenNewtonsoftSupport();
+
+builder.Services.AddAutoMapper(
+    cfg =>
+    {
+        cfg.CreateMap<LayouterSettingsDto, LayouterSettings>();
+    },
+    typeof(Program).Assembly);
 
 builder.Services.AddControllers()
     .AddNewtonsoftJson(options =>
