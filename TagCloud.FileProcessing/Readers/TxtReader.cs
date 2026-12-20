@@ -6,5 +6,9 @@ internal class TxtReader : IFileFormatReader
 {
     public string Extension => ".txt";
 
-    public Task<string> ReadAsync(string path) => File.ReadAllTextAsync(path);
+    public async Task<string> ReadAsync(Stream stream)
+    {
+        using var reader = new StreamReader(stream, leaveOpen: true);
+        return await reader.ReadToEndAsync();
+    }
 }

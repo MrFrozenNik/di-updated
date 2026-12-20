@@ -59,7 +59,8 @@ public static class Program
         var renderSettings = new RenderSettings(font, colors, imageSize, baseFontSize, weightStep, wordPadding);
 
         await using var container = ContainerFactory.CreateBaseBuilder().Build();
-        var text = await container.Resolve<IFileTextReader>().ReadAsync(input);
+        await using var stream = File.OpenRead(input);
+        var text = await container.Resolve<IFileTextReader>().ReadAsync(stream, input);
         var generator = container.Resolve<TagCloudGenerator>();
 
         var results = await generator.GenerateAsync(text, textSettings, renderSettings, algSettings);

@@ -8,10 +8,11 @@ internal class FileTextReader(IEnumerable<IFileFormatReader> readers) : IFileTex
     private readonly Dictionary<string, IFileFormatReader> byExtension =
         readers.ToDictionary(reader => reader.Extension, StringComparer.OrdinalIgnoreCase);
 
-    public Task<string> ReadAsync(string path)
+    public Task<string> ReadAsync(Stream stream, string fileName)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(path);
-        var extension = Path.GetExtension(path);
-        return !byExtension.TryGetValue(extension, out var reader) ? throw new NotSupportedException($"Неподдерживаемый формат файла \"{path}\". Поддерживаемые: {string.Join(", ", byExtension.Keys)}.") : reader.ReadAsync(path);
+        ArgumentNullException.ThrowIfNull(stream);
+        ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
+        var extension = Path.GetExtension(fileName);
+        return !byExtension.TryGetValue(extension, out var reader) ? throw new NotSupportedException($"Неподдерживаемый формат файла \"{fileName}\". Поддерживаемые: {string.Join(", ", byExtension.Keys)}.") : reader.ReadAsync(stream);
     }
 }

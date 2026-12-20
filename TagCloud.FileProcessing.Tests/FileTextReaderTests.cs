@@ -13,21 +13,22 @@ public class FileTextReaderTests
     [TestCase("words.doc", ".doc", TestName = "Word document")]
     [TestCase("folder/words.v2.Docx", ".docx", TestName = "Mixed case and multiple dots")]
     [TestCase("words.md", ".md", TestName = "Custom format")]
-    public async Task ReadAsync_ShouldUseMatchingReaderAndPassOriginalPath(string path, string extension)
+    public async Task ReadAsync_ShouldUseMatchingReaderAndPassOriginalStream(string path, string extension)
     {
         // Arrange
+        using var stream = new MemoryStream();
         var otherReader = CreateReader(".csv");
         var matchingReader = CreateReader(extension);
-        A.CallTo(() => matchingReader.ReadAsync(path)).Returns("текст");
+        A.CallTo(() => matchingReader.ReadAsync(stream)).Returns("текст");
         var reader = new FileTextReader([otherReader, matchingReader]);
 
         // Act
-        var result = await reader.ReadAsync(path);
+        var result = await reader.ReadAsync(stream, path);
 
         // Assert
         result.Should().Be("текст");
-        A.CallTo(() => matchingReader.ReadAsync(path)).MustHaveHappenedOnceExactly();
-        A.CallTo(() => otherReader.ReadAsync(A<string>._)).MustNotHaveHappened();
+        A.CallTo(() => matchingReader.ReadAsync(stream)).MustHaveHappenedOnceExactly();
+        A.CallTo(() => otherReader.ReadAsync(A<Stream>._)).MustNotHaveHappened();
     }
 
     [TestCase("words.pdf", TestName = "Unsupported format")]
@@ -38,13 +39,14 @@ public class FileTextReaderTests
         // Arrange
         var txtReader = CreateReader(".txt");
         var reader = new FileTextReader([txtReader]);
+        using var stream = new MemoryStream();
 
         // Act
-        var action = () => reader.ReadAsync(path);
+        var action = () => reader.ReadAsync(stream, path);
 
         // Assert
         await action.Should().ThrowAsync<NotSupportedException>();
-        A.CallTo(() => txtReader.ReadAsync(A<string>._)).MustNotHaveHappened();
+        A.CallTo(() => txtReader.ReadAsync(A<Stream>._)).MustNotHaveHappened();
     }
 
     [TestCase(null, TestName = "Null path")]
@@ -54,12 +56,26 @@ public class FileTextReaderTests
     {
         // Arrange
         var reader = new FileTextReader([CreateReader(".txt")]);
+        using var stream = new MemoryStream();
 
         // Act
-        var action = () => reader.ReadAsync(path!);
+        var action = () => reader.ReadAsync(stream, path!);
 
         // Assert
-        await action.Should().ThrowAsync<ArgumentException>().WithParameterName("path");
+        await action.Should().ThrowAsync<ArgumentException>().WithParameterName("fileName");
+    }
+
+    [Test]
+    public async Task ReadAsync_ShouldThrow_WhenStreamIsNull()
+    {
+        // Arrange
+        var reader = new FileTextReader([CreateReader(".txt")]);
+
+        // Act
+        var action = () => reader.ReadAsync(null!, "words.txt");
+
+        // Assert
+        await action.Should().ThrowAsync<ArgumentNullException>().WithParameterName("stream");
     }
 
     private static IFileFormatReader CreateReader(string extension)

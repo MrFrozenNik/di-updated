@@ -8,9 +8,8 @@ internal class DocxReader : IFileFormatReader
 {
     public string Extension => ".docx";
 
-    public Task<string> ReadAsync(string path)
+    public Task<string> ReadAsync(Stream stream)
     {
-        using var stream = File.OpenRead(path);
         return Task.FromResult(ExtractText(stream));
     }
 

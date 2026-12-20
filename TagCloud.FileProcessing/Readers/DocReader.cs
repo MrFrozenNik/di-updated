@@ -10,19 +10,18 @@ internal class DocReader : IFileFormatReader
 {
     public string Extension => ".doc";
 
-    public Task<string> ReadAsync(string path)
+    public Task<string> ReadAsync(Stream stream)
     {
-        using var input = File.OpenRead(path);
-        using var storage = new StructuredStorageReader(input);
+        using var storage = new StructuredStorageReader(stream);
         var document = new WordDocument(storage);
 
-        using var stream = new MemoryStream();
-        using (var output = WordprocessingDocument.Create(stream, Converter.DetectOutputType(document)))
+        using var memoryStream = new MemoryStream();
+        using (var output = WordprocessingDocument.Create(memoryStream, Converter.DetectOutputType(document)))
         {
             Converter.Convert(document, output);
         }
 
-        stream.Position = 0;
-        return Task.FromResult(DocxReader.ExtractText(stream));
+        memoryStream.Position = 0;
+        return Task.FromResult(DocxReader.ExtractText(memoryStream));
     }
 }
