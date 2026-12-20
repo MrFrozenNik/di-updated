@@ -14,7 +14,6 @@ namespace TagCloud.Web.Controllers;
 [ApiController]
 public class TagCloudController : ControllerBase
 {
-
     private readonly IMapper mapper;
 
     public TagCloudController(IMapper mapper)
