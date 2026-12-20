@@ -16,7 +16,10 @@ public class TagCloudController(IMapper mapper) : ControllerBase
     [HttpPost("/tagcloud/generate")]
     [Consumes("multipart/form-data")]
     [ProducesResponseType(typeof(FileContentResult), StatusCodes.Status200OK, "application/zip")]
-    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest, "application/problem+json")]
+    [ProducesResponseType(
+        typeof(ValidationProblemDetails),
+        StatusCodes.Status400BadRequest,
+        "application/problem+json")]
     public async Task<IActionResult> GenerateAsync([FromForm] GenerateImageDto dto)
     {
         var textSettings = new TextSettings(dto.Filters);

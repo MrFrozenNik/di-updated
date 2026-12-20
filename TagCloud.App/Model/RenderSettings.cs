@@ -10,7 +10,7 @@ public record struct RenderSettings(
     int WeightStep = RenderSettings.DefaultWeightStep,
     int WordPadding = RenderSettings.DefaultWordPadding)
 {
-    public const int DefaultBaseFontSize = 14;
-    public const int DefaultWeightStep = 8;
-    public const int DefaultWordPadding = 2;
+    private const int DefaultBaseFontSize = 14;
+    private const int DefaultWeightStep = 8;
+    private const int DefaultWordPadding = 2;
 }

@@ -6,9 +6,11 @@ namespace TagCloud.Text.Filters;
 
 internal class SpeechTypeFilter : IWordFilter
 {
-    private static readonly IReadOnlyList<string> ExcludedSpeechTypes = ["PR", "CONJ", "SPRO", "APRO", "ADVPRO", "PART", "INTJ"];
+    private static readonly IReadOnlyList<string> ExcludedSpeechTypes =
+        ["PR", "CONJ", "SPRO", "APRO", "ADVPRO", "PART", "INTJ"];
 
-    public FilterInfo Info { get; } = new("speech_type", "Исключать предлоги, союзы, частицы, междометия, местоимения: существительные, прилагательные, наречия");
+    public FilterInfo Info { get; } = new("speech_type",
+        "Исключать предлоги, союзы, частицы, междометия, местоимения: существительные, прилагательные, наречия");
 
     public bool IsAllowed(MystemLemma lemma)
     {

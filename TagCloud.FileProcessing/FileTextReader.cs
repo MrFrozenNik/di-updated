@@ -13,6 +13,9 @@ internal class FileTextReader(IEnumerable<IFileFormatReader> readers) : IFileTex
         ArgumentNullException.ThrowIfNull(stream);
         ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
         var extension = Path.GetExtension(fileName);
-        return !byExtension.TryGetValue(extension, out var reader) ? throw new NotSupportedException($"Неподдерживаемый формат файла \"{fileName}\". Поддерживаемые: {string.Join(", ", byExtension.Keys)}.") : reader.ReadAsync(stream);
+        return !byExtension.TryGetValue(extension, out var reader)
+            ? throw new NotSupportedException(
+                $"Неподдерживаемый формат файла \"{fileName}\". Поддерживаемые: {string.Join(", ", byExtension.Keys)}.")
+            : reader.ReadAsync(stream);
     }
 }

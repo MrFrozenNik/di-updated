@@ -39,3 +39,9 @@ if (app.Environment.IsDevelopment())
 app.MapControllers();
 
 app.Run();
+
+#pragma warning disable SA1601
+#pragma warning disable ASP0027
+public partial class Program;
+#pragma warning restore ASP0027
+#pragma warning restore SA1601

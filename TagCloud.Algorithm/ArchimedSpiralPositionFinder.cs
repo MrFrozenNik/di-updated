@@ -44,6 +44,13 @@ internal class ArchimedSpiralPositionFinder(LayouterSettings settings) : IRectan
             Y = (int)Math.Round(spiralPoint.Y - (rectangleSize.Height / 2.0)),
         };
 
+    private static PointF GetSpiralPoint(double radial, double angle)
+    {
+        var x = SpiralCenter.X + (radial * Math.Cos(angle));
+        var y = SpiralCenter.Y + (radial * Math.Sin(angle));
+        return new PointF((float)x, (float)y);
+    }
+
     private double GetSpiralStretchingSpeed(Size rectangleSize)
     {
         var turnSpacing = Math.Min(rectangleSize.Width, rectangleSize.Height) / turnSpacingDivisor;
@@ -69,12 +76,5 @@ internal class ArchimedSpiralPositionFinder(LayouterSettings settings) : IRectan
 
             angleRadians += GetAngleStep(radial, radialGrowthPerRadian);
         }
-    }
-
-    private PointF GetSpiralPoint(double radial, double angle)
-    {
-        var x = SpiralCenter.X + (radial * Math.Cos(angle));
-        var y = SpiralCenter.Y + (radial * Math.Sin(angle));
-        return new PointF((float)x, (float)y);
     }
 }
