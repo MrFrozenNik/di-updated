@@ -13,10 +13,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddSwaggerGenNewtonsoftSupport();
 
 builder.Services.AddAutoMapper(
-    cfg =>
-    {
-        cfg.CreateMap<LayouterSettingsDto, LayouterSettings>();
-    },
+    cfg => { cfg.CreateMap<LayouterSettingsDto, LayouterSettings>(); },
     typeof(Program).Assembly);
 
 builder.Services.AddControllers()
@@ -26,6 +23,15 @@ builder.Services.AddControllers()
         options.SerializerSettings.DefaultValueHandling = DefaultValueHandling.Populate;
     });
 
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
 
 var app = builder.Build();
 
@@ -36,6 +42,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseCors();
 app.MapControllers();
 
 app.Run();
